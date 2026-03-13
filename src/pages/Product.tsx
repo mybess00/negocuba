@@ -26,7 +26,7 @@ export const Product = () => {
   const handleShare = async () => {
     const shareData = {
       title: product.name,
-      text: `Check out this amazing ${product.name}!`,
+      text: `¡Mira este increíble ${product.name}!`,
       url: window.location.href,
     };
 
@@ -34,7 +34,7 @@ export const Product = () => {
       try {
         await navigator.share(shareData);
       } catch (err) {
-        console.error("Error sharing:", err);
+        console.error("Error al compartir:", err);
       }
     } else {
       // Fallback: Copy to clipboard
@@ -45,7 +45,7 @@ export const Product = () => {
   };
 
   const handleBuy = () => {
-    alert(`Redirecting to checkout for ${product.name}...`);
+    alert(`Redirigiendo al pago de ${product.name}...`);
   };
 
   return (
@@ -127,7 +127,7 @@ export const Product = () => {
                 <button
                   onClick={handleShare}
                   className="p-3 rounded-full bg-black/5 hover:bg-black/10 transition-colors relative"
-                  title="Share product"
+                  title="Compartir producto"
                 >
                   {isCopied ? (
                     <Check size={20} className="text-green-600" />
@@ -136,7 +136,7 @@ export const Product = () => {
                   )}
                   {isCopied && (
                     <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-black text-white text-xs py-1 px-2 rounded">
-                      Copied!
+                      ¡Copiado!
                     </span>
                   )}
                 </button>
@@ -154,7 +154,7 @@ export const Product = () => {
 
             <div className="space-y-4">
               <h3 className="font-bold uppercase text-xs tracking-widest text-black/40">
-                Key Features
+                Características Principales
               </h3>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {PRODUCT_DATA.features.map((feature, idx) => (
@@ -175,21 +175,22 @@ export const Product = () => {
                 className="w-full bg-black text-white py-5 rounded-2xl text-lg font-bold flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-black/10"
               >
                 <ShoppingCart size={24} />
-                Buy Directly Now
+                Comprar Ahora
               </button>
               <p className="text-center text-xs text-black/40">
-                Secure checkout • Free shipping • 30-day returns
+                Pago seguro • Envío gratis • Devoluciones en 30 días
               </p>
             </div>
 
             <div className="p-6 bg-[#f9f9f9] rounded-2xl border border-black/5">
-              <h4 className="font-bold text-sm mb-2">Share with friends</h4>
+              <h4 className="font-bold text-sm mb-2">Compartir con amigos</h4>
               <p className="text-xs text-black/60 mb-4">
-                Love this product? Share it on WhatsApp or Social Media!
+                ¿Te gusta este producto? ¡Compártelo en WhatsApp o Redes
+                Sociales!
               </p>
               <div className="flex gap-4">
                 <a
-                  href={`https://wa.me/?text=${encodeURIComponent(`Check out this ${product.name}: ${window.location.href}`)}`}
+                  href={`https://wa.me/?text=${encodeURIComponent(`Mira este ${product.name}: ${window.location.href}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 bg-[#25D366] text-white py-3 rounded-xl text-center text-sm font-bold hover:opacity-90 transition-opacity"
@@ -200,7 +201,7 @@ export const Product = () => {
                   onClick={handleShare}
                   className="flex-1 bg-black text-white py-3 rounded-xl text-center text-sm font-bold hover:opacity-90 transition-opacity"
                 >
-                  Copy Link
+                  Copiar Enlace
                 </button>
               </div>
             </div>
