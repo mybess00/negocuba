@@ -21,8 +21,8 @@ export const Home = () => {
       <div className="absolute bottom-[-20%] left-[20%] w-[25rem] h-[25rem] bg-pink-300/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-[pulse_12s_ease-in-out_infinite]"></div>
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-8 sm:pt-0 sm:pb-24 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-16 md:gap-24 items-center h-full">
+      <section className="relative min-h-[70vh] flex items-center pt-8 sm:pt-0 sm:pb-8  z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-48 grid md:grid-cols-2 gap-16 md:gap-24 items-center h-full">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -30,39 +30,18 @@ export const Home = () => {
             className="flex flex-col justify-center relative z-10 pb-10 sm:py-10 order-last md:order-first"
           >
             <Link
-              to="/v3"
+              to="/"
               className="hidden sm:flex items-center gap-2 text-2xl mb-8"
             >
               <img
                 src="/negocuba-logo-web.svg"
                 alt="Negocuba Logo"
-                className="w-42"
+                className="w-80 h-auto"
               />
             </Link>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.95] mb-8 text-gray-900 drop-shadow-sm">
-              {shop.shop_home_title}
-            </h1>
             <p className="text-xl md:text-2xl text-gray-800/80 max-w-lg mb-10 leading-snug font-medium">
               {shop.shop_home_description}
             </p>
-            <div className="flex flex-col sm:flex-row gap-5 mb-14">
-              <Link
-                to="/product"
-                className="inline-flex items-center justify-center gap-3 bg-white text-gray-900 border border-gray-200 px-8 py-4 rounded-full text-lg font-bold hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto shadow-md"
-              >
-                <ShoppingCart size={22} className="text-gray-700" />
-                Comprar Ahora
-              </Link>
-              <Link
-                to="https://whatsapp.com"
-                target="_blank"
-                className="inline-flex items-center justify-center gap-3 bg-gray-900 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-gray-800 hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto shadow-md"
-              >
-                Contáctanos
-                <ArrowRight size={22} className="text-gray-300" />
-              </Link>
-            </div>
-
             <div className="flex items-center gap-5">
               <div className="flex -space-x-4">
                 {[1, 2, 3, 4].map((i) => (
@@ -101,9 +80,9 @@ export const Home = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="block relative w-full h-[55vw] max-h-[420px] md:h-full md:max-h-none md:min-h-[600px] lg:min-h-[750px] order-first md:order-last"
+            className="flex flex-col justify-center relative z-10 sm:py-10 order-first md:order-last"
           >
-            <div className="absolute inset-0 rounded-[2.5rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
+            <div className="inset-0 rounded-[2.5rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.12)] aspect-[4/3] sm:aspect-[4/4] ">
               <img
                 src={"/product.webp"}
                 alt={shop.shop_home_title}
@@ -116,7 +95,7 @@ export const Home = () => {
       </section>
 
       {/* Company Info */}
-      <section className="py-24 relative z-10">
+      <section className="pb-36 pt-8 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div className="space-y-4 bg-white/40 backdrop-blur-lg border border-white/60 p-8 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:-translate-y-2 hover:bg-white/50 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300">

@@ -1,16 +1,301 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
 }
 
 @layer base {
-  body {
-    @apply antialiased text-black bg-white;
+  /*
+   * All design-2 custom properties and layout styles are scoped under
+   * .design-v2 so they do not bleed into design-1 or design-3 routes.
+   */
+  .design-v2 {
+    color-scheme: light;
+    isolation: isolate;
+
+    /* Color tokens */
+    --page-bg: #f5eee3;
+    --page-surface: rgba(255, 250, 243, 0.72);
+    --page-surface-strong: rgba(255, 248, 240, 0.86);
+    --page-surface-solid: #fff8ef;
+    --page-border: rgba(255, 255, 255, 0.68);
+    --page-text: #241a15;
+    --page-muted: rgba(36, 26, 21, 0.72);
+    --page-soft: rgba(36, 26, 21, 0.56);
+    --page-shadow: 0 28px 80px rgba(92, 63, 32, 0.12);
+    --accent-primary: #0f8ec7;
+    --accent-secondary: #ff8f3f;
+    --accent-strong: #0a5c88;
+    --accent-glow: rgba(15, 142, 199, 0.22);
+    --success-accent: #1f9a70;
+
+    /* Extra tokens from index2.html critical CSS */
+    --panel-bg: rgba(255, 248, 240, 0.68);
+    --panel-border: rgba(255, 255, 255, 0.62);
+
+    /* Typography — Manrope is the body font for design-2 */
+    font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    @apply antialiased;
+    color: var(--page-text);
+
+    /* Background gradient (was on <body> in design-2) */
+    background:
+      radial-gradient(
+        circle at 12% 18%,
+        rgba(93, 185, 255, 0.16),
+        transparent 22%
+      ),
+      radial-gradient(
+        circle at 82% 12%,
+        rgba(255, 180, 92, 0.16),
+        transparent 24%
+      ),
+      radial-gradient(
+        circle at 56% 72%,
+        rgba(255, 255, 255, 0.5),
+        transparent 32%
+      ),
+      linear-gradient(180deg, #fffbf4 0%, var(--page-bg) 48%, #efe5d6 100%);
+    min-height: 100vh;
+  }
+
+  /* Light global resets that are safe for all designs */
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  a,
+  button {
+    transition:
+      transform 180ms ease,
+      opacity 180ms ease,
+      box-shadow 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid
+      color-mix(in srgb, var(--accent-primary, #0f8ec7) 72%, white);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px
+      color-mix(
+        in srgb,
+        var(--accent-glow, rgba(15, 142, 199, 0.22)) 70%,
+        white
+      );
   }
 }
 
 .prose p {
   @apply mb-4;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility text-muted {
+  color: var(--page-muted);
+}
+
+@utility text-soft {
+  color: var(--page-soft);
+}
+
+@utility glass-panel {
+  position: relative;
+  isolation: isolate;
+  background: var(--page-surface);
+  border: 1px solid var(--page-border);
+  box-shadow: var(--page-shadow);
+}
+
+@utility glass-panel-strong {
+  position: relative;
+  isolation: isolate;
+  background: var(--page-surface-strong);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 22px 70px rgba(92, 63, 32, 0.14);
+}
+
+@utility glass-outline {
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+@utility glass-reflection {
+  overflow: hidden;
+}
+
+@utility ambient-ring {
+  position: relative;
+}
+
+@supports (
+  (-webkit-backdrop-filter: blur(24px)) or (backdrop-filter: blur(24px))
+) {
+  .glass-panel,
+  .glass-panel-strong {
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+  }
+}
+
+@supports not (
+  (-webkit-backdrop-filter: blur(24px)) or (backdrop-filter: blur(24px))
+) {
+  .glass-panel,
+  .glass-panel-strong {
+    background: rgba(255, 248, 240, 0.94);
+  }
+
+  .glass-panel::before,
+  .glass-panel-strong::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.58),
+        rgba(255, 255, 255, 0.18)
+      ),
+      radial-gradient(
+        circle at top left,
+        rgba(97, 193, 255, 0.18),
+        transparent 30%
+      ),
+      radial-gradient(
+        circle at bottom right,
+        rgba(255, 173, 92, 0.16),
+        transparent 28%
+      );
+    opacity: 0.95;
+    z-index: -1;
+  }
+}
+
+.glass-reflection::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.48),
+    transparent 38%,
+    transparent 62%,
+    rgba(255, 255, 255, 0.22)
+  );
+  opacity: 0.9;
+}
+
+.ambient-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72),
+    rgba(255, 255, 255, 0.1)
+  );
+  z-index: -1;
+}
+
+.theme-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.64), transparent 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 20%);
+}
+
+.accent-pill {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent-primary) 84%, white),
+    color-mix(in srgb, var(--accent-secondary) 68%, white)
+  );
+  color: white;
+  box-shadow: 0 18px 30px rgba(15, 142, 199, 0.24);
+}
+
+.accent-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 34px rgba(15, 142, 199, 0.3);
+}
+
+.secondary-pill {
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--page-text);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.section-container {
+  width: min(1200px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(18px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero-orb[data-tone="cool"] {
+  background: radial-gradient(
+    circle,
+    rgba(93, 185, 255, 0.55),
+    transparent 65%
+  );
+}
+
+.hero-orb[data-tone="warm"] {
+  background: radial-gradient(
+    circle,
+    rgba(255, 181, 92, 0.48),
+    transparent 66%
+  );
+}
+
+.surface-shadow {
+  box-shadow:
+    0 30px 70px rgba(90, 61, 29, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.soft-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(84, 61, 41, 0.18),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
