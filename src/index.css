@@ -31,60 +31,6 @@
 }
 
 @layer base {
-  /*
-   * All design-2 custom properties and layout styles are scoped under
-   * .design-v2 so they do not bleed into design-1 or design-3 routes.
-   */
-  .design-v2 {
-    color-scheme: light;
-    isolation: isolate;
-
-    /* Color tokens */
-    --page-bg: #f5eee3;
-    --page-surface: rgba(255, 250, 243, 0.72);
-    --page-surface-strong: rgba(255, 248, 240, 0.86);
-    --page-surface-solid: #fff8ef;
-    --page-border: rgba(255, 255, 255, 0.68);
-    --page-text: #241a15;
-    --page-muted: rgba(36, 26, 21, 0.72);
-    --page-soft: rgba(36, 26, 21, 0.56);
-    --page-shadow: 0 28px 80px rgba(92, 63, 32, 0.12);
-    --accent-primary: #0f8ec7;
-    --accent-secondary: #ff8f3f;
-    --accent-strong: #0a5c88;
-    --accent-glow: rgba(15, 142, 199, 0.22);
-    --success-accent: #1f9a70;
-
-    /* Extra tokens from index2.html critical CSS */
-    --panel-bg: rgba(255, 248, 240, 0.68);
-    --panel-border: rgba(255, 255, 255, 0.62);
-
-    /* Typography — Manrope is the body font for design-2 */
-    font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
-    @apply antialiased;
-    color: var(--page-text);
-
-    /* Background gradient (was on <body> in design-2) */
-    background:
-      radial-gradient(
-        circle at 12% 18%,
-        rgba(93, 185, 255, 0.16),
-        transparent 22%
-      ),
-      radial-gradient(
-        circle at 82% 12%,
-        rgba(255, 180, 92, 0.16),
-        transparent 24%
-      ),
-      radial-gradient(
-        circle at 56% 72%,
-        rgba(255, 255, 255, 0.5),
-        transparent 32%
-      ),
-      linear-gradient(180deg, #fffbf4 0%, var(--page-bg) 48%, #efe5d6 100%);
-    min-height: 100vh;
-  }
-
   /* Light global resets that are safe for all designs */
   * {
     box-sizing: border-box;
