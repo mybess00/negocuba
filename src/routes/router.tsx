@@ -4,6 +4,7 @@ import { getProductById } from "../helper/product";
 import Layout from "../components/Layout";
 import { Home } from "../pages/Home";
 import { Product } from "../pages/Product";
+import { Terms } from "../pages/Terms";
 
 export const router = createBrowserRouter([
   {
@@ -15,6 +16,11 @@ export const router = createBrowserRouter([
         path: "product",
         element: <Product />,
         loader: () => getProductById(8),
+      },
+      {
+        path: "terms",
+        element: <Terms />,
+        loader: getShopDetails,
       },
     ],
   },

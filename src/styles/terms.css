@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+.terms-style {
+  @apply text-base leading-relaxed text-gray-800;
+}
+
+.terms-style h1 {
+  @apply text-3xl font-bold mt-6 mb-4 text-gray-900;
+}
+
+.terms-style h2 {
+  @apply text-2xl font-semibold mt-6 mb-3 text-gray-900;
+}
+
+.terms-style h3 {
+  @apply text-xl font-semibold mt-5 mb-2 text-gray-900;
+}
+
+.terms-style h4 {
+  @apply text-lg font-medium mt-4 mb-2 text-gray-800;
+}
+
+.terms-style h5 {
+  @apply text-base font-medium mt-3 mb-1 text-gray-700;
+}
+
+.terms-style h6 {
+  @apply text-sm font-medium mt-2 mb-1 text-gray-700;
+}
+
+.terms-style p {
+  @apply mb-4 text-gray-700;
+}
+
+.terms-style ul {
+  @apply list-disc pl-6 mb-4 text-gray-700 space-y-1;
+}
+
+.terms-style ol {
+  @apply list-decimal pl-6 mb-4 text-gray-700 space-y-1;
+}
+
+.terms-style li {
+  @apply leading-relaxed;
+}
+
+.terms-style a {
+  @apply text-blue-600 underline hover:text-blue-800;
+}
+
+.terms-style strong {
+  @apply font-semibold text-gray-900;
+}
+
+.terms-style em {
+  @apply italic;
+}
+
+.terms-style blockquote {
+  @apply border-l-4 border-gray-300 pl-4 italic text-gray-600 my-4;
+}
+
+.terms-style hr {
+  @apply border-t border-gray-200 my-6;
+}
