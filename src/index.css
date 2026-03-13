@@ -299,3 +299,7 @@
     scroll-behavior: auto !important;
   }
 }
+
+.button-primary {
+  @apply w-full bg-stone-900 hover:bg-stone-800 text-white font-medium py-3 md:py-4 rounded-xl md:rounded-2xl transition-colors shadow-lg shadow-stone-900/20 cursor-pointer;
+}

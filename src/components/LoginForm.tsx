@@ -1,0 +1,54 @@
+import { useState } from "react";
+
+export function LoginForm() {
+  const [email, setEmail] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Login with email:", email);
+  };
+
+  return (
+    <div className="w-full max-w-md mx-auto relative z-10">
+      <div className="bg-white/70 backdrop-blur-md border border-white/60 p-8 md:p-12 shadow-xl md:rounded-[2rem] rounded-t-[2rem] min-h-[50vh] md:min-h-0 md:mb-0 -mb-28">
+        <div className="text-center mb-8">
+          <img
+            src="/negocuba-logo-web.svg"
+            alt="Negocuba Logo"
+            className="mx-auto mb-4 w-3/4 sm:w-1/2"
+          />
+          <span className="inline-block bg-amber-200/50 text-amber-900 font-semibold px-4 py-1.5 rounded-full text-sm mb-4">
+            Welcome Back
+          </span>
+          <h1 className="text-3xl md:text-4xl font-bold text-stone-800 tracking-tight font-display">
+            Log in to your account
+          </h1>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-2">
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-stone-700"
+            >
+              Email Address
+            </label>
+            <input
+              type="email"
+              id="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full px-4 py-3 md:py-4 rounded-xl md:rounded-2xl border border-stone-300 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 bg-white/50 outline-none transition-all placeholder:text-stone-400"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+
+          <button type="submit" className="button-primary">
+            Log in with Email
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

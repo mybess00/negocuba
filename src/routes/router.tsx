@@ -6,6 +6,7 @@ import { Home } from "../pages/Home";
 import { Product } from "../pages/Product";
 import { Terms } from "../pages/Terms";
 import { About } from "../pages/About";
+import Login from "../pages/Login";
 
 export const router = createBrowserRouter([
   {
@@ -27,6 +28,15 @@ export const router = createBrowserRouter([
         path: "acerca-de-nosotros",
         element: <About />,
         loader: getShopDetails,
+      },
+      {
+        path: "user",
+        children: [
+          {
+            path: "login",
+            element: <Login />,
+          },
+        ],
       },
     ],
   },
