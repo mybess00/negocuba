@@ -1,10 +1,41 @@
 import { useState } from "react";
+import { loginEmailOTP } from "../helper/auth";
+import notify from "../lib/notify";
+import React from "react";
+import { Icon } from "@iconify/react";
 
 export function LoginForm() {
   const [email, setEmail] = useState("");
+  const [isLoading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const validateEmail = (email: string) => {
+    const re =
+      /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(String(email).toLowerCase());
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validateEmail(email)) {
+      notify.error("Invalid email address", {
+        description: "Please enter a valid email address",
+      });
+      return;
+    }
+    setLoading(true);
+    try {
+      await loginEmailOTP(email);
+      notify.success("OTP sent!", {
+        description: "Check your email for the one-time password",
+      });
+    } catch (error) {
+      notify.error("Failed to send OTP", {
+        description:
+          "An error occurred while sending the OTP. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
     console.log("Login with email:", email);
   };
 
@@ -46,8 +77,23 @@ export function LoginForm() {
             />
           </div>
 
-          <button type="submit" className="button-primary">
-            Log in with Email
+          <button
+            type="submit"
+            className="button-primary flex flex-row justify-center gap-1.5"
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                Espere
+                <Icon
+                  icon="eos-icons:three-dots-loading"
+                  width="24"
+                  height="24"
+                />
+              </>
+            ) : (
+              "Iniciar sesión"
+            )}
           </button>
         </form>
       </div>
