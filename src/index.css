@@ -1,6 +1,31 @@
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
+/* ── Sileo toast theming — warm glassmorphism palette ── */
+:root {
+  --sileo-state-success: oklch(0.6 0.12 160); /* #1f9a70 app green   */
+  --sileo-state-info: oklch(0.56 0.17 234); /* #0f8ec7 brand blue  */
+  --sileo-state-action: oklch(0.74 0.18 47); /* #ff8f3f brand orange */
+  --sileo-state-warning: oklch(0.795 0.184 86); /* warm amber          */
+  --sileo-state-error: oklch(0.637 0.237 25); /* red, unchanged      */
+  --sileo-width: 360px;
+}
+
+/* Toast canvas drop-shadow for depth against the light page */
+[data-sileo-canvas] {
+  filter: drop-shadow(0 8px 28px rgba(36, 26, 21, 0.28));
+}
+
+/* Text on dark fill (#292524) */
+[data-sileo-description] {
+  color: rgba(255, 248, 240, 0.6);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-sileo-title] {
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
 @theme {
   --font-display: "Fraunces", ui-serif, Georgia, serif;
 }
