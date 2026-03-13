@@ -4,10 +4,12 @@ import notify from "../lib/notify";
 import React from "react";
 import { Icon } from "@iconify/react";
 import { EMAIL_LOGIN_OTP_KEY } from "../utils/const";
+import { useNavigate } from "react-router-dom";
 
 export function LoginForm() {
   const [email, setEmail] = useState("");
   const [isLoading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const validateEmail = (email: string) => {
     const re =
@@ -30,6 +32,7 @@ export function LoginForm() {
       notify.success("OTP sent!", {
         description: "Check your email for the one-time password",
       });
+      setTimeout(() => navigate("/user/login/otp"), 1000);
     } catch (error) {
       notify.error("Failed to send OTP", {
         description:
