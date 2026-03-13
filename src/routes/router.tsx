@@ -7,6 +7,7 @@ import { Product } from "../pages/Product";
 import { Terms } from "../pages/Terms";
 import { About } from "../pages/About";
 import Login from "../pages/Login";
+import LoginOTP from "../pages/LoginOTP";
 
 export const router = createBrowserRouter([
   {
@@ -35,6 +36,10 @@ export const router = createBrowserRouter([
           {
             path: "login",
             element: <Login />,
+          },
+          {
+            path: "login/otp",
+            element: <LoginOTP />,
           },
         ],
       },
