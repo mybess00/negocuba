@@ -8,6 +8,9 @@ import { Terms } from "../pages/Terms";
 import { About } from "../pages/About";
 import Login from "../pages/Login";
 import LoginOTP from "../pages/LoginOTP";
+import LayoutCheckout from "../components/LayoutCheckout";
+
+import { Checkout } from "../pages/Checkout";
 
 export const router = createBrowserRouter([
   {
@@ -40,6 +43,16 @@ export const router = createBrowserRouter([
           {
             path: "login/otp",
             element: <LoginOTP />,
+          },
+        ],
+      },
+      {
+        path: "checkout",
+        element: <LayoutCheckout />,
+        children: [
+          {
+            index: true,
+            element: <Checkout />,
           },
         ],
       },
