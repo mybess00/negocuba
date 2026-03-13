@@ -1,19 +1,32 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ChevronLeft, ChevronRight, ShoppingCart, Share2, Check } from 'lucide-react';
-import { PRODUCT_DATA } from '../constants';
+import React from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { useLoaderData } from "react-router-dom";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ShoppingCart,
+  Share2,
+  Check,
+} from "lucide-react";
+import { PRODUCT_DATA } from "../constants";
+import type { ProductDetail } from "../types/product";
 
 export const Product = () => {
+  const product = useLoaderData<ProductDetail>();
   const [currentImage, setCurrentImage] = React.useState(0);
   const [isCopied, setIsCopied] = React.useState(false);
 
-  const nextImage = () => setCurrentImage((prev) => (prev + 1) % PRODUCT_DATA.images.length);
-  const prevImage = () => setCurrentImage((prev) => (prev - 1 + PRODUCT_DATA.images.length) % PRODUCT_DATA.images.length);
+  const nextImage = () =>
+    setCurrentImage((prev) => (prev + 1) % product.images.length);
+  const prevImage = () =>
+    setCurrentImage(
+      (prev) => (prev - 1 + product.images.length) % product.images.length,
+    );
 
   const handleShare = async () => {
     const shareData = {
-      title: PRODUCT_DATA.name,
-      text: `Check out this amazing ${PRODUCT_DATA.name}!`,
+      title: product.name,
+      text: `Check out this amazing ${product.name}!`,
       url: window.location.href,
     };
 
@@ -21,7 +34,7 @@ export const Product = () => {
       try {
         await navigator.share(shareData);
       } catch (err) {
-        console.error('Error sharing:', err);
+        console.error("Error sharing:", err);
       }
     } else {
       // Fallback: Copy to clipboard
@@ -32,8 +45,7 @@ export const Product = () => {
   };
 
   const handleBuy = () => {
-    // In a real app, this would redirect to checkout or add to cart
-    alert(`Redirecting to checkout for ${PRODUCT_DATA.name}...`);
+    alert(`Redirecting to checkout for ${product.name}...`);
   };
 
   return (
@@ -46,8 +58,8 @@ export const Product = () => {
               <AnimatePresence mode="wait">
                 <motion.img
                   key={currentImage}
-                  src={PRODUCT_DATA.images[currentImage]}
-                  alt={`${PRODUCT_DATA.name} view ${currentImage + 1}`}
+                  src={product.images[currentImage]?.image}
+                  alt={product.images[currentImage]?.alt_text || product.name}
                   initial={{ opacity: 0, scale: 1.1 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
@@ -71,12 +83,12 @@ export const Product = () => {
               </button>
 
               <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
-                {PRODUCT_DATA.images.map((_, idx) => (
+                {product.images.map((_, idx) => (
                   <button
                     key={idx}
                     onClick={() => setCurrentImage(idx)}
                     className={`w-2 h-2 rounded-full transition-all ${
-                      currentImage === idx ? 'bg-black w-6' : 'bg-black/20'
+                      currentImage === idx ? "bg-black w-6" : "bg-black/20"
                     }`}
                   />
                 ))}
@@ -84,15 +96,22 @@ export const Product = () => {
             </div>
 
             <div className="grid grid-cols-3 gap-4 mt-4">
-              {PRODUCT_DATA.images.map((img, idx) => (
+              {product.images.map((img, idx) => (
                 <button
                   key={idx}
                   onClick={() => setCurrentImage(idx)}
                   className={`aspect-square rounded-xl overflow-hidden border-2 transition-all ${
-                    currentImage === idx ? 'border-black' : 'border-transparent opacity-60 hover:opacity-100'
+                    currentImage === idx
+                      ? "border-black"
+                      : "border-transparent opacity-60 hover:opacity-100"
                   }`}
                 >
-                  <img src={img} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                  <img
+                    src={img.image}
+                    alt={img.alt_text}
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
                 </button>
               ))}
             </div>
@@ -102,13 +121,19 @@ export const Product = () => {
           <div className="space-y-8">
             <div>
               <div className="flex justify-between items-start">
-                <h1 className="text-4xl font-bold tracking-tight">{PRODUCT_DATA.name}</h1>
+                <h1 className="text-4xl font-bold tracking-tight">
+                  {product.name}
+                </h1>
                 <button
                   onClick={handleShare}
                   className="p-3 rounded-full bg-black/5 hover:bg-black/10 transition-colors relative"
                   title="Share product"
                 >
-                  {isCopied ? <Check size={20} className="text-green-600" /> : <Share2 size={20} />}
+                  {isCopied ? (
+                    <Check size={20} className="text-green-600" />
+                  ) : (
+                    <Share2 size={20} />
+                  )}
                   {isCopied && (
                     <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-black text-white text-xs py-1 px-2 rounded">
                       Copied!
@@ -117,19 +142,26 @@ export const Product = () => {
                 </button>
               </div>
               <p className="text-2xl font-medium mt-4">
-                {PRODUCT_DATA.currency} ${PRODUCT_DATA.price.toFixed(2)}
+                {PRODUCT_DATA.currency} ${product.price}
               </p>
             </div>
 
             <div className="prose prose-sm text-black/70">
-              <p className="text-lg leading-relaxed">{PRODUCT_DATA.description}</p>
+              <p className="text-lg leading-relaxed">
+                {PRODUCT_DATA.description}
+              </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-bold uppercase text-xs tracking-widest text-black/40">Key Features</h3>
+              <h3 className="font-bold uppercase text-xs tracking-widest text-black/40">
+                Key Features
+              </h3>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {PRODUCT_DATA.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-center gap-2 text-sm text-black/80">
+                  <li
+                    key={idx}
+                    className="flex items-center gap-2 text-sm text-black/80"
+                  >
                     <div className="w-1.5 h-1.5 rounded-full bg-black" />
                     {feature}
                   </li>
@@ -152,10 +184,12 @@ export const Product = () => {
 
             <div className="p-6 bg-[#f9f9f9] rounded-2xl border border-black/5">
               <h4 className="font-bold text-sm mb-2">Share with friends</h4>
-              <p className="text-xs text-black/60 mb-4">Love this product? Share it on WhatsApp or Social Media!</p>
+              <p className="text-xs text-black/60 mb-4">
+                Love this product? Share it on WhatsApp or Social Media!
+              </p>
               <div className="flex gap-4">
                 <a
-                  href={`https://wa.me/?text=${encodeURIComponent(`Check out this ${PRODUCT_DATA.name}: ${window.location.href}`)}`}
+                  href={`https://wa.me/?text=${encodeURIComponent(`Check out this ${product.name}: ${window.location.href}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 bg-[#25D366] text-white py-3 rounded-xl text-center text-sm font-bold hover:opacity-90 transition-opacity"
