@@ -15,6 +15,7 @@ export default function Layout() {
         position="top-center"
         options={{
           fill: "#292524",
+          duration: 2500,
         }}
       />
     </div>
