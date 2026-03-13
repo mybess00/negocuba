@@ -9,14 +9,16 @@ export function LoginForm() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto relative z-10">
-      <div className="bg-white/70 backdrop-blur-md border border-white/60 p-8 md:p-12 shadow-xl md:rounded-[2rem] rounded-t-[2rem] min-h-[50vh] md:min-h-0 md:mb-0 -mb-28">
+    <div className="w-full max-w-md mx-auto relative z-10 py-8 px-4 md:px-0">
+      <div className="bg-white/70 backdrop-blur-md border border-white/60 p-6 md:p-12 shadow-xl rounded-[2rem]">
         <div className="text-center mb-8">
-          <img
-            src="/negocuba-logo-web.svg"
-            alt="Negocuba Logo"
-            className="mx-auto mb-4 w-3/4 sm:w-1/2"
-          />
+          <a href="/" title="Negocuba Home">
+            <img
+              src="/negocuba-logo-web.svg"
+              alt="Negocuba Logo"
+              className="mx-auto mb-4 w-3/4 sm:w-1/2"
+            />
+          </a>
           <span className="inline-block bg-amber-200/50 text-amber-900 font-semibold px-4 py-1.5 rounded-full text-sm mb-4">
             Welcome Back
           </span>
