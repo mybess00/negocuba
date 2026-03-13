@@ -4,7 +4,11 @@ import { useNavigate } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { verifyEmailOTP } from "../helper/auth";
 import notify from "../lib/notify";
-import { EMAIL_LOGIN_OTP_KEY } from "../utils/const";
+import {
+  EMAIL_LOGIN_OTP_KEY,
+  ACCESS_TOKEN_KEY,
+  REFRESH_TOKEN_KEY,
+} from "../utils/const";
 
 const OTP_LENGTH = 6;
 
@@ -79,8 +83,8 @@ export function OTPForm() {
     try {
       const result = await verifyEmailOTP(email, otp);
       if (result) {
-        localStorage.setItem("access_token", result.access);
-        localStorage.setItem("refresh_token", result.refresh);
+        localStorage.setItem(ACCESS_TOKEN_KEY, result.access);
+        localStorage.setItem(REFRESH_TOKEN_KEY, result.refresh);
         localStorage.removeItem(EMAIL_LOGIN_OTP_KEY);
         notify.success("¡Bienvenido!", {
           description: "Has iniciado sesión correctamente.",
