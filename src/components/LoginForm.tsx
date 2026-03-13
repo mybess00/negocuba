@@ -3,6 +3,7 @@ import { loginEmailOTP } from "../helper/auth";
 import notify from "../lib/notify";
 import React from "react";
 import { Icon } from "@iconify/react";
+import { EMAIL_LOGIN_OTP_KEY } from "../utils/const";
 
 export function LoginForm() {
   const [email, setEmail] = useState("");
@@ -25,6 +26,7 @@ export function LoginForm() {
     setLoading(true);
     try {
       await loginEmailOTP(email);
+      localStorage.setItem(EMAIL_LOGIN_OTP_KEY, email);
       notify.success("OTP sent!", {
         description: "Check your email for the one-time password",
       });
